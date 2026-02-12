@@ -1,0 +1,21 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}Part 1{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="title">Part 1</h1>
+    <div class="outputContainer">
+        <div class="outputText">
+            For the first part, you will see 5 questions that were once asked to Steve Jobs. &#10;
+            There are 3 possible responses to each question. Click the "Play" button to listen each, and optionally follow the audio with the written text. &#10;
+            After listening to the 3 answers, rank them in terms of how much Jobs-like they feel to you, 1 being closer to the real Steve Jobs and 3 being the least similar to his response style.</div>  
+    </div>
+    <div class="next-button-container">
+        <a class="modeButton" href="{% url 'questionnaire:quotes' 1 %}">Start listening!</a>
+    </div>
+</div>
+
+{% endblock %}

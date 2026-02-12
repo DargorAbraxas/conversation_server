@@ -1,0 +1,21 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}Part 2{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="title">Part 2</h1>
+    <div class="outputContainer">
+        <div class="outputText">
+            For the second part, you will have a conversation with 2 different chatbots based on Steve Jobs. &#10;
+            The models are labelled A and B. You have 5 minutes to freely talk with each. There is a timer that will show how much time remains. &#10;
+            After talking with both, you will be presented some questions where you will choose which one you preferred: A or B.</div>  
+    </div>
+    <div class="next-button-container">
+        <a class="modeButton" href="{% url 'questionnaire:conversation_jobs' %}">Start talking!</a>
+    </div>
+</div>
+
+{% endblock %}

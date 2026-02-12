@@ -1,0 +1,90 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}Choose the option{% endblock %}</h1>
+{% endblock %}
+  
+
+{% block content %}
+<div class="text-card info-card demographic-card">
+
+  <h2 class="card-title">About you</h2>
+  <p class="card-subtitle">A couple of questions about you</p>
+
+  <form method="post" class="demographic-form">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label class="form-label">{{ form.age.label }}</label>
+      {{ form.age }}
+      {% for error in form.age.errors %}
+        <span class="error-text">{{ error }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ form.gender.label }}</label>
+      <div class="radio-group">
+        {{ form.gender }}
+      </div>
+      {% for error in form.gender.errors %}
+        <span class="error-text">{{ error }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ form.education.label }}</label>
+      <div class="radio-group">
+        {{ form.education }}
+      </div>
+      {% for error in form.education.errors %}
+        <span class="error-text">{{ error }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ form.country.label }}</label>
+      {{ form.country }}
+      {% for error in form.country.errors %}
+        <span class="error-text">{{ error }}</span>
+      {% endfor %}
+    </div>
+
+
+    <div class="form-group">
+      <label class="form-label">{{ form.familiarity_character.label }}</label>
+      <div class="likert-group">
+        {{ form.familiarity_character }}
+      </div>
+      {% for error in form.familiarity_character.errors %}
+        <span class="error-text">{{ error }}</span>
+      {% endfor %}
+      <!-- <div class="likert-labels">
+        <span>Not familiar</span>
+        <span>Very familiar</span>
+      </div> -->
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">{{ form.familiarity_company.label }}</label>
+      <div class="likert-group">
+        {{ form.familiarity_company }}
+      </div>
+      {% for error in form.familiarity_company.errors %}
+        <span class="error-text">{{ error }}</span>
+      {% endfor %}
+      <!-- <div class="likert-labels">
+        <span>Not familiar</span>
+        <span>Very familiar</span>
+      </div> -->
+    </div>
+
+
+    <button type="submit" class="submit-btn">
+      Submit
+    </button>
+  </form>
+
+</div>
+
+{% endblock %}

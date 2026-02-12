@@ -1,0 +1,9 @@
+.python-version
+.notes.md
+__pycache__
+migrations
+db.sqlite3
+media
+server_log
+staticfiles
+.env

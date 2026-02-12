@@ -1,0 +1,26 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %} Wait a bit {% endblock %}</h1>
+{% endblock %}
+
+{% load static %}
+{% block content %}
+
+<div class="text-card">
+  <h2 class="card-title">Short break</h2>
+
+  <p class="card-text">
+    Please take a moment before continuing.
+  </p>
+
+  <p class="card-text">
+    The new Steve is on the way. When available, click continue.
+  </p>
+
+  <button id="washout_button" class="submit-btn">Continue</button>
+   
+</div>
+
+<script type="module" src="{% static 'questionnaire/js/washout.js' %}"></script>
+{% endblock %}

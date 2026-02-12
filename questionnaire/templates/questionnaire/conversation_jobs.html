@@ -1,0 +1,46 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}Talk with {{ speaker }}{% endblock %}</h1>
+{% endblock %}
+
+{% load static %}
+{% block content %}
+<div class="container">
+    <h1 class="title" id="topic_title">{{ topic }}</h1>
+    <!-- <p>Keep it short. You have <span id="turns">4</span> conversation turns</p> -->
+
+    <div id="timer-container">
+      <span class="label">Time remaining:</span>
+      <span id="timer">05:00</span>
+    </div>
+
+    <div id="conversationButtons">
+      <button id="recordButton_back" class="recordButton modeButton">Start Recording</button>
+    </div>
+    <div class="outputContainer">
+      <span>You said:</span>
+      <div id="userOutput" class="outputText">
+        <div class="loader-overlay" id="loadingImageUser">
+          <img src="{% static 'questionnaire/images/loading-waiting.gif' %}" id="loading-gif-user"/>
+        </div>
+        <div id="userText"></div>
+      </div>  
+    </div>
+    <div class="outputContainer">
+      <span id="speakerId">{{ speaker }} says:</span>
+      <div id="botOutput" class="outputText">
+        <div class="loader-overlay" id="loadingImage">
+          <div>
+            <img src="{% static 'questionnaire/images/loading-waiting.gif' %}" id="loading-gif"/>
+          </div>
+        </div>
+        <div id="botText">
+          <img src="{% static 'questionnaire/images/icons8-spinner_2.gif' %}" id="answer-gif" style="height: 1em;" hidden/>
+        </div>
+      </div>
+    </div>
+</div>
+<script type="module" src="{% static 'questionnaire/js/stream.js' %}"></script>
+<script src="https://www.WebRTC-Experiment.com/RecordRTC.js"></script>
+{% endblock %}

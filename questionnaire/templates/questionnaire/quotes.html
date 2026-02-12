@@ -1,0 +1,45 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %} Quotes {% endblock %}</h1>
+{% endblock %}
+
+{% load static %}
+{% block content %}
+
+<div class="question-page">
+  <div class="question-wrapper">
+    <h2 class="question-text">{{ question.text }}</h2>
+  </div>
+
+  <form method="post" id="ranking-form">
+    {% csrf_token %}
+
+    <div id="options">
+      {% for option in options %}
+        <div class="option-card">
+            <p class="option-text">{{ option.text }}</p>
+
+            <button type="button" class="audio-btn" onclick="playAudio('{{ option.audio.url }}')">
+              🔊 Play
+            </button>
+            
+          <select name="rank_{{ option.model_source }}" class="rank-select" required>
+            <option value="">Rank</option>
+            <option value="1">1 (Most similar)</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+</div>
+
+<script src="{% static 'questionnaire/js/quotes.js' %}"></script>
+{% endblock %}
+
+
+

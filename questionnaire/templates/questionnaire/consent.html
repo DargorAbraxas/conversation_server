@@ -1,0 +1,74 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}{{ context.title }}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="text-card consent-card">
+
+    <h2 class="card-title">Declaration of consent</h2>
+
+    <div class="consent-content">
+
+        <p>
+          We are requesting your consent to process your personal data. The purpose of the processing is studying and developing interfaces for human-robot interaction. By signing this declaration, you consent to:
+        </p>
+
+        <ul class="consent-list">
+            <li>
+              <strong>Process these personal data:</strong>
+              <ul>
+                <li>Age</li>
+                <li>Gender</li>
+                <li>Education level</li>
+                <li>Nationality</li>
+              </ul>
+            </li>
+      
+            <li>
+              Publish anonimyzed data in the context of statistiscal analysis, reporting results such as mean, range, etc. These results will not be linked to your persona in any way.
+            </li>
+
+            <li>
+              Reuse the data in our research of human-robot interaction from above in a period of 1 year after your consent.
+            </li>
+        </ul>
+        
+        <p>
+          The data will be stored securely, and we will use the data solely for the above purpose. You always have the right to revoke your consent. If you wish to revoke your consent later on, you can send an email to cl@mp.aau.dk and/or dafss@mp.aau.dk.
+        </p>
+
+        <p>
+          Aalborg University (AAU) is the data controller in connection with our research. Under the General Data Protection Regulation, you are entitled to receive a series of information that you can find in the link at the end of this experiment.
+        </p>
+
+        <p class="signature">
+          Best regards,<br>
+          <strong>Chen Li</strong><br>
+          Associate professor<br>
+          cl@mp.aau.dk<br>
+          Aalborg University, DK-9220 Aalborg, CVR no. 2910238<br>
+        </p>
+    </div>
+    
+    <form method="post" class="consent-form">
+      {% csrf_token %}
+
+      <div class="radio-container">
+        <label class="consent-checkbox">
+          {{ form.consent }}
+          <span class="checkbox-text">{{ form.consent.label }}</span>
+        </label>
+
+        {% for error in form.consent.errors %}
+          <span class="error-text">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Submit
+      </button>
+  </form>
+</div>
+{% endblock %}

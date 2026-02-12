@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <meta name="viewport" content="width=device-width, user-scalable=yes" />
+  <title>{% block title %}{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'questionnaire/css/style.css' %}">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <body>
+    {% comment %}
+    <section class="content">
+      {% for message in get_flashed_messages() %}
+        <div class="flash">{{ message }}</div>
+        {% endfor %}
+    </section>
+    {% endcomment %}
+    {% block content %}
+    {% endblock %}
+  </body>
+</html>

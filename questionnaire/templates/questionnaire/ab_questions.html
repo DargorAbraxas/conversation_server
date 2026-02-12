@@ -1,0 +1,44 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %} Questions about the conversations {% endblock %}</h1>
+{% endblock %}
+
+{% load static %}
+{% block content %}
+
+
+<form method="post" class="ab-form">
+  {% csrf_token %}
+
+  {% for question in questions %}
+    <fieldset class="question-card">
+      <div class="question-text">
+        {{ question.text }}
+      </div>
+
+      <div class="options">
+        <label class="option">
+          <input type="radio"
+                name="q_{{ question.id }}"
+                value="A"
+                required>
+          <span>Option A</span>
+        </label>
+
+        <label class="option">
+          <input type="radio"
+                name="q_{{ question.id }}"
+                value="B">
+          <span>Option B</span>
+        </label>
+      </div>
+    </fieldset>
+  {% endfor %}
+
+  <button type="submit" class="submit-btn">Submit</button>
+</form>
+{% endblock %}
+
+
+

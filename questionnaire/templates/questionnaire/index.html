@@ -1,0 +1,91 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}Welcome{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="text-card info-card intro-card">
+    <h2 class="card-title">
+        Thank you for participating in AAU Robotics conversation study
+    </h2>
+
+    <div class="info-section">
+        <p>
+            There are 2 parts in the study. For the first one, you will be shown actual questions asked to a public figure and 3 different answers with both text and audio. You will be asked to read the question and listen to the 3 answers, and choose which do you think resembles more to the real character.
+        </p>
+        <p>
+            In the second part, you will engage in free conversation with two different 
+            voiced chatbots inspired by the same public figure. You will speak with each 
+            model for five minutes. The models will be labelled "A" or "B". Afterwards, 
+            you will be shown statements where you indicate which model you prefer.
+            <strong>Make sure to answer the questionnaire</strong>. 
+        </p>
+        <p>
+            The entire process will take approximately <strong>20-30 minutes</strong>.
+        </p>
+    </div>
+
+    <div class="info-section">
+        <h3 class="section-title">
+        Please follow the instructions below to ensure a smooth experience
+        </h3>
+        <ol class="info-steps">
+            <li>
+                We recommend using the Google Chrome browser.
+                If you do not have it installed, you can download it
+                <a href="https://www.google.com/chrome/">here</a>.
+            </li>
+
+            <li>
+                <p>
+                    The study requires access to your microphone. Please follow these steps to allow microphone access:
+                </p>
+
+                <ul class="info-list">
+                    <li>
+                        When you reach a part of the survey that requires microphone access,
+                        a pop-up will appear at the top of your screen. Click
+                        <strong>"Allow"</strong> to enable access.
+                    </li>
+
+                    <li class="no-bullet">
+                        <em>Or</em>
+                    </li>
+
+                    <li>
+                        If the pop-up does not appear or you previously blocked access:
+                        <ol class="sub-steps">
+                            <li>Click the menu to the right of the address bar and open Settings.</li>
+                            <li>Select Site settings → Microphone (or Camera).</li>
+                            <li>
+                                Find this site under "Blocked" and change the permission to
+                                <strong>Allow</strong>.
+                            </li>
+                            <li>Refresh the page to apply the changes.</li>
+                        </ol>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                When prompted, click the <strong>“Start Recording”</strong> button.
+                You will see a red dot in the browser tab indicating that the microphone
+                is active. Speak normally and allow the system a few seconds to process
+                your input before responding.
+            </li>
+
+            <li>
+                Follow the instructions throughout the survey. Once you have completed
+                all sections, click <strong>"Submit"</strong>. You should see a
+                confirmation message when your responses have been recorded.
+            </li>
+        </ol>
+    </div>
+        
+  
+    <div class="next-button-container">
+        <a class="submit-btn" href="/consent">Continue</a>
+    </div>
+</div>
+{% endblock %}

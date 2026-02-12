@@ -1,0 +1,90 @@
+{% extends "questionnaire/base.html" %}
+
+{% block header %}
+  <h1>{% block title %}Information Appendix{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="text-card info-card">
+
+    <h2 class="card-title">How we process your data</h2>
+
+    <div class="info-section">
+        <h3 class="section-title">We are the data controller</h3>
+        <p>
+            Aalborg University<br>
+            Fredrik Bajers Vej 7K<br>
+            DK-9220 Aalborg<br>
+            CVR no. 2910238<br>
+        </p>
+    </div>
+        
+    <div class="info-section">
+        <h3 class="section-title">The purpose of processing your data</h3>
+        <p>
+            The purpose of the processing is studying and developing interfaces for human-robot interaction. The study you participated is a part of AAU Robotics Villum project "Time-Traveling Conversations: Designing Robots to Imitate Speaking Styles of Historical Figures". 
+            The project aims to acquire insights into the events and social, cultural, and political settings of the past through historical figures can be more precise and less biased using Deep Learning (DL) and Natural Language Processing (NLP). The present study aims to evaluate how people perceive AI 
+            bots when they have voice characteristics that are similar to known popular, known figures.
+        </p>
+    </div>
+
+    <div class="info-section">
+        <h3 class="section-title">We process the following data</h3>
+        <ul class="info-list">
+            <li>General personal data (e.g. age, education level, self-published data, etc.)</li>
+            <li>Anonimyzed information regarding conversation impressions with chatbots.</li>
+        </ul>
+    </div>
+
+    <div class="info-section">
+        <h3 class="section-title">How we store your data</h3>
+        <p>
+           We will store your personal data for as long as necessary for the data processing purpose for which we are obtaining your consent and in accordance with the applicable legislation. We will then erase your personal data. 
+        </p>
+    </div>
+
+    <div class="info-section">
+        <h3 class="section-title">Your rights</h3>
+        <p>
+            When we process your personal data, you have several rights under the General Data Protection Regulation. For example, you have a right to erasure and a right to data portability.
+        </p>
+        <p>
+            In certain cases, you have a right of access, a right to rectification, a right to restriction of processing and a right to object to our processing of the personal data in question.
+        </p>
+        <p>
+            Please note that consent cannot be withdrawn with retroactive effect.
+        </p>
+        <p>
+            You can read more in our privacy policy here:
+            <a href="https://www.aau.dk/om-cookies/">
+                https://www.aau.dk/om-cookies/
+            </a>
+        </p>
+    </div>
+        
+    <div class="info-section">
+        <h3 class="section-title">AAU's data protection officer</h3>
+        <p>
+           If you have general questions about your rights, you can contact our Data Protection Officer Niels Vase at
+           <a href="mailto:dpo@aau.dk">
+            dpo@aau.dk
+           </a>
+        </p>
+    </div>
+        
+    <div class="info-section">
+        <h3 class="section-title">Do you want to complain?</h3>
+        <p>
+           We must and will always comply with the rules. If you believe that we do not meet our responsibility or that we do not process your data according to the rules, you may lodge a complaint with the Danish Data Protection Agency at
+           <a href="mailto:dt@datatilsynet.dk">
+                dt@datatilsynet.dk
+            </a>
+            <p>
+                However, we encourage you also to contact us, as we want to do our utmost to accommodate your complaint.
+            </p>
+        </p>
+    </div>
+
+
+</div>
+{% endblock %}
